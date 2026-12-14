@@ -6,3 +6,4 @@
 |---|---|---|
 | CHAPTER 05 | 동명사 | [ch05.html](ch05.html) |
 | CHAPTER 06 | 분사 | [ch06.html](ch06.html) |
+| CHAPTER 07 | 수동태 | [ch07.html](ch07.html) |

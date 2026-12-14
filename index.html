@@ -18,7 +18,7 @@ a.ch:hover,a.ch:focus-visible{background:#eef5f4;outline:none}
 <main id="list"></main>
 <script>
 {
-const CH=[{id:"ch05",no:"05",nm:"동명사",un:"UNIT 01 동명사의 쓰임 / UNIT 02 동명사와 to부정사"},{id:"ch06",no:"06",nm:"분사",un:"UNIT 01 현재분사와 과거분사 / UNIT 02 분사구문"}];
+const CH=[{id:"ch05",no:"05",nm:"동명사",un:"UNIT 01 동명사의 쓰임 / UNIT 02 동명사와 to부정사"},{id:"ch06",no:"06",nm:"분사",un:"UNIT 01 현재분사와 과거분사 / UNIT 02 분사구문"},{id:"ch07",no:"07",nm:"수동태",un:"UNIT 01 능동태와 수동태 / UNIT 02 수동태의 여러 가지 형태 / UNIT 03 주의해야 할 수동태"}];
 document.getElementById("list").innerHTML=CH.map(c=>`<a class="ch" href="${c.id}.html"><span class="no">${c.no}</span><span class="nm">CHAPTER ${c.no} ${c.nm}</span><span class="un">${c.un}</span></a>`).join("");
 const h=location.hash.slice(1);if(CH.some(c=>c.id===h))location.replace(h+".html");
 }
