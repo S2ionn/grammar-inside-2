@@ -1109,7 +1109,7 @@ setTimeout(()=>{
   const rng = slides.map(sl=>{ const m = ((sl.querySelector(".gft b")||{}).textContent||"").match(/\d+/g); return m ? [+m[0], +m[m.length-1]] : null; });
   const findPage = p => { let i = rng.findIndex(r=>r && p>=r[0] && p<=r[1]); if(i<0) i = rng.findIndex(r=>r && r[0]>=p); return i; };
   /* 장별 교재 쪽 범위 [장, 첫 쪽(장 표지), 끝 쪽]: 새 장을 만들면 한 줄 더함. 저장소 파일 이름은 chNN.html */
-  const CHS = [[5, 65, 76], [6, 77, 88], [7, 89, 102], [8, 103, 116]];
+  const CHS = [[1, 11, 22], [2, 23, 34], [3, 35, 48], [4, 49, 64], [5, 65, 76], [6, 77, 88], [7, 89, 102], [8, 103, 116], [9, 117, 128], [10, 129, 140], [11, 141, 154], [12, 155, 166], [13, 167, 178]];
   const me = parseInt(String(LS).replace(/\D/g, ""), 10), chOf = p => CHS.find(c=>p>=c[1] && p<=c[2]);
   document.addEventListener("submit", e=>{
     const f = e.target.closest(".mtoc form"); if(!f) return; e.preventDefault();
