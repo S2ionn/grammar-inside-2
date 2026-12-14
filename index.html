@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그래머 인사이드 2</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"Malgun Gothic",sans-serif;background:#fcf6e7;color:#231f20;word-break:keep-all;overflow-wrap:break-word}
+header{background:#1a86b1;color:#fff;padding:28px 32px 22px;border-bottom:8px solid #fec31c}
+header h1{font-size:34px;line-height:1.1}
+main{max-width:900px;margin:0 auto;padding:22px 20px}
+a.ch{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;text-decoration:none;color:inherit;background:#fff;border-left:8px solid #276189;padding:14px 20px;margin-bottom:12px}
+a.ch:hover,a.ch:focus-visible{background:#eef5f4;outline:none}
+.no{grid-row:span 2;font-size:40px;font-weight:800;color:#6a3423;line-height:1}
+.nm{font-size:24px;font-weight:800;color:#276189}
+.un{font-size:15px;color:#555}
+</style></head><body>
+<header><h1>Grammar Inside Level 2</h1></header>
+<main id="list"></main>
+<script>
+{
+const CH=[{id:"ch05",no:"05",nm:"동명사",un:"UNIT 01 동명사의 쓰임 / UNIT 02 동명사와 to부정사"},{id:"ch06",no:"06",nm:"분사",un:"UNIT 01 현재분사와 과거분사 / UNIT 02 분사구문"}];
+document.getElementById("list").innerHTML=CH.map(c=>`<a class="ch" href="${c.id}.html"><span class="no">${c.no}</span><span class="nm">CHAPTER ${c.no} ${c.nm}</span><span class="un">${c.un}</span></a>`).join("");
+const h=location.hash.slice(1);if(CH.some(c=>c.id===h))location.replace(h+".html");
+}
+</script></body></html>
