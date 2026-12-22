@@ -1,25 +1,28 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="page-lock" content="1">
 <title>그래머 인사이드 2</title>
 <style>
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{font-family:"Malgun Gothic",sans-serif;background:#fcf6e7;color:#231f20;word-break:keep-all;overflow-wrap:break-word}
-header{background:#1a86b1;color:#fff;padding:28px 32px 22px;border-bottom:8px solid #fec31c}
-header h1{font-size:34px;line-height:1.1}
-main{max-width:900px;margin:0 auto;padding:22px 20px}
-a.ch{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;text-decoration:none;color:inherit;background:#fff;border-left:8px solid #276189;padding:14px 20px;margin-bottom:12px}
-a.ch:hover,a.ch:focus-visible{background:#eef5f4;outline:none}
-.no{grid-row:span 2;font-size:40px;font-weight:800;color:#6a3423;line-height:1}
-.nm{font-size:24px;font-weight:800;color:#276189}
-.un{font-size:15px;color:#555}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fffdf5;color:#222;font-family:"IM혜민 Regular","IM_Hyemin-Regular","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+form{width:min(320px,86vw)}h1{font-size:24px;line-height:1.35;margin:0 0 14px}
+div{display:flex;gap:6px}input{flex:1;min-width:0;font:inherit;font-size:18px;padding:9px 10px;border:1px solid #aaa58f;border-radius:4px;background:#fff}
+button{font:inherit;font-size:18px;padding:9px 14px;border:1px solid #aaa58f;border-radius:4px;background:#fff0b0;color:#222;cursor:pointer;white-space:nowrap}
+p{margin:10px 0 0;min-height:24px;color:#c4373b}
 </style></head><body>
-<header><h1>Grammar Inside Level 2</h1></header>
-<main id="list"></main>
+<form hidden><h1>그래머 인사이드 2</h1><div><input type="password" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password" required><button>열기</button></div><p role="alert"></p></form>
 <script>
-{
-const CH=[{id:"ch01",no:"01",nm:"여러 가지 동사",un:"UNIT 01 감각동사와 수여동사 / UNIT 02 목적격 보어를 가지는 동사"},{id:"ch02",no:"02",nm:"시제",un:"UNIT 01 현재, 과거, 미래시제, 진행형 / UNIT 02 현재완료"},{id:"ch03",no:"03",nm:"조동사",un:"UNIT 01 can, may, will / UNIT 02 must, should / UNIT 03 would like to, had better, used to"},{id:"ch04",no:"04",nm:"to부정사",un:"UNIT 01 명사적 용법 / UNIT 02 형용사적 용법 / UNIT 03 부사적 용법 / UNIT 04 의미상의 주어, too ~ to-v, enough to-v"},{id:"ch05",no:"05",nm:"동명사",un:"UNIT 01 동명사의 쓰임 / UNIT 02 동명사와 to부정사"},{id:"ch06",no:"06",nm:"분사",un:"UNIT 01 현재분사와 과거분사 / UNIT 02 분사구문"},{id:"ch07",no:"07",nm:"수동태",un:"UNIT 01 능동태와 수동태 / UNIT 02 수동태의 여러 가지 형태 / UNIT 03 주의해야 할 수동태"},{id:"ch08",no:"08",nm:"대명사",un:"UNIT 01 부정대명사 Ⅰ / UNIT 02 부정대명사 Ⅱ / UNIT 03 재귀대명사"},{id:"ch09",no:"09",nm:"비교",un:"UNIT 01 원급, 비교급, 최상급 / UNIT 02 비교 구문을 이용한 표현"},{id:"ch10",no:"10",nm:"접속사",un:"UNIT 01 시간, 이유, 결과의 접속사 / UNIT 02 조건, 양보의 접속사, 명령문 + and, or"},{id:"ch11",no:"11",nm:"관계사",un:"UNIT 01 관계대명사 / UNIT 02 관계대명사 that, what, 관계대명사의 생략 / UNIT 03 관계부사"},{id:"ch12",no:"12",nm:"가정법",un:"UNIT 01 가정법 과거, 가정법 과거완료 / UNIT 02 I wish + 가정법, as if + 가정법"},{id:"ch13",no:"13",nm:"일치와 화법",un:"UNIT 01 시제의 일치 / UNIT 02 화법"}];
-document.getElementById("list").innerHTML=CH.map(c=>`<a class="ch" href="${c.id}.html"><span class="no">${c.no}</span><span class="nm">CHAPTER ${c.no} ${c.nm}</span><span class="un">${c.un}</span></a>`).join("");
-const h=location.hash.slice(1);if(CH.some(c=>c.id===h))location.replace(h+".html");
-}
+(()=>{
+const K="총론:열쇠", F="index.html.bin", SALT=Uint8Array.from("a093bff7fa86075606f6f21797c4dffa".match(/../g),x=>parseInt(x,16)), f=document.querySelector("form"), i=f.querySelector("input"), b=f.querySelector("button"), p=f.querySelector("p"), S=crypto.subtle;
+const load=()=>fetch(F,{cache:"no-cache"}).then(r=>{ if(!r.ok) throw Error("net"); return r.arrayBuffer(); });
+let data=load(); data.catch(()=>{});
+const open=async raw=>{ const d=await data, k=await S.importKey("raw",raw,"AES-GCM",false,["decrypt"]); return new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12))); };
+const show=h=>{ document.open(); document.write(h); document.close(); };
+const form=()=>{ f.hidden=false; if(top===self) i.focus(); };
+f.onsubmit=async e=>{ e.preventDefault(); if(b.disabled) return; b.disabled=true; b.textContent="여는 중"; p.textContent=""; let h, raw;
+  try{ raw=await S.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:SALT,iterations:2000000},await S.importKey("raw",new TextEncoder().encode(i.value.trim()),"PBKDF2",false,["deriveBits"]),256); h=await open(raw); }
+  catch(x){ const bad=x.name==="OperationError"; p.textContent=bad?"비밀번호가 다릅니다.":"파일을 불러오지 못했습니다."; if(!bad){ data=load(); data.catch(()=>{}); } b.disabled=false; b.textContent="열기"; i.select(); return; }
+  try{ localStorage.setItem(K,btoa(String.fromCharCode(...new Uint8Array(raw)))); }catch(x){}
+  show(h); };
+let s=null; try{ s=localStorage.getItem(K); }catch(x){}
+if(!s) form(); else open(Uint8Array.from(atob(s),c=>c.charCodeAt(0))).then(show,form);
+})();
 </script></body></html>
